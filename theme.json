@@ -1,0 +1,108 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 2,
+  "settings": {
+    "appearanceTools": true,
+    "useRootPaddingAwareAlignments": true,
+    "layout": {
+      "contentSize": "840px",
+      "wideSize": "1200px"
+    },
+    "spacing": {
+      "units": ["px", "em", "rem", "vh", "vw", "%"],
+      "padding": true,
+      "margin": true,
+      "blockGap": true
+    },
+    "typography": {
+      "fluid": true,
+      "fontSizes": [
+        {
+          "name": "Small",
+          "size": "0.875rem",
+          "slug": "small"
+        },
+        {
+          "name": "Medium",
+          "size": "1rem",
+          "slug": "medium"
+        },
+        {
+          "name": "Large",
+          "size": "1.25rem",
+          "slug": "large"
+        },
+        {
+          "name": "Extra Large",
+          "size": "1.5rem",
+          "slug": "x-large"
+        }
+      ],
+      "lineHeight": true,
+      "fontStyle": true,
+      "fontWeight": true,
+      "textTransform": true,
+      "textDecoration": true
+    },
+    "blocks": {
+      "core/paragraph": {
+        "typography": {
+          "fontSize": true,
+          "lineHeight": true
+        },
+        "spacing": {
+          "margin": true,
+          "padding": true
+        }
+      },
+      "core/heading": {
+        "typography": {
+          "fontSize": true,
+          "lineHeight": true,
+          "fontWeight": true
+        },
+        "spacing": {
+          "margin": true,
+          "padding": true
+        }
+      },
+      "core/image": {
+        "spacing": {
+          "margin": true,
+          "padding": true
+        }
+      },
+      "core/group": {
+        "spacing": {
+          "padding": true,
+          "margin": true,
+          "blockGap": true
+        },
+        "layout": {
+          "allowSwitching": true,
+          "allowInheriting": true,
+          "default": {
+            "type": "flex",
+            "flexWrap": "wrap"
+          }
+        }
+      },
+      "core/columns": {
+        "spacing": {
+          "blockGap": true,
+          "padding": true,
+          "margin": true
+        }
+      },
+      "core/column": {
+        "spacing": {
+          "padding": true,
+          "margin": true
+        }
+      }
+    }
+  },
+  "styles": {},
+  "templateParts": []
+}
+

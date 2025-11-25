@@ -1,0 +1,18 @@
+/*
+Theme Name: Vilor
+Theme URI: https://vilor-jewelry.com
+Author: Lora Sovkoska
+Description: A custom WordPress theme for Vilor jewelry ecommerce store. Built with modern development tools including Vite, Tailwind CSS, and WooCommerce.
+Version: 1.0.0
+Requires at least: 6.0
+Tested up to: 6.4
+Requires PHP: 8.0
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: vilor
+Tags: ecommerce, woocommerce, custom-theme, block-theme
+*/
+
+/* This file is required by WordPress for theme recognition. */
+/* All styles are compiled from SCSS via Vite and Tailwind CSS. */
+
