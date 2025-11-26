@@ -18,7 +18,7 @@ function vilor_enqueue_assets() {
     $vite_dev_server = 'http://localhost:3000';
     $is_dev = false;
     
-    // Try to detect if Vite dev server is accessible
+    // Detect if Vite dev server is accessible
     if (defined('WP_DEBUG') && WP_DEBUG) {
         $connection = @fsockopen('localhost', 3000, $errno, $errstr, 1);
         if ($connection) {
@@ -28,15 +28,8 @@ function vilor_enqueue_assets() {
     }
     
     if ($is_dev) {
-        // Development: Load from Vite dev server
-        // CSS and JS are separate entry points
-        wp_enqueue_style(
-            'vilor-style',
-            $vite_dev_server . '/scss/main.scss',
-            array(),
-            time()
-        );
-        
+        // Development: Load from Vite dev server with HMR
+        // CSS is imported in main.js and Vite injects it automatically
         wp_enqueue_script(
             'vilor-script',
             $vite_dev_server . '/js/main.js',
@@ -44,6 +37,14 @@ function vilor_enqueue_assets() {
             time(),
             true
         );
+        
+        // Tell WordPress this script should be type="module"
+        add_filter('script_loader_tag', function($tag, $handle) {
+            if ('vilor-script' === $handle) {
+                return str_replace('<script', '<script type="module"', $tag);
+            }
+            return $tag;
+        }, 10, 2);
     } else {
         // Production: Load from built files
         $css_file = VILOR_ASSETS_URI . '/dist/main.css';
