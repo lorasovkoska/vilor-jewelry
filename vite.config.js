@@ -14,6 +14,7 @@ export default defineConfig({
         rollupOptions: {
             input: {
                 main: path.resolve(__dirname, 'assets/src/js/main.js'),
+                style: path.resolve(__dirname, 'assets/src/scss/main.scss'),
             },
             output: {
                 entryFileNames: 'main.js',

@@ -14,31 +14,62 @@ if (!defined('ABSPATH')) {
  * Enqueue theme styles and scripts
  */
 function vilor_enqueue_assets() {
-    // Enqueue main stylesheet
-    $css_file = VILOR_ASSETS_URI . '/dist/main.css';
-    $css_path = VILOR_ASSETS_DIR . '/dist/main.css';
+    // Check if Vite dev server is running (development mode)
+    $vite_dev_server = 'http://localhost:3000';
+    $is_dev = false;
     
-    if (file_exists($css_path)) {
+    // Try to detect if Vite dev server is accessible
+    if (defined('WP_DEBUG') && WP_DEBUG) {
+        $connection = @fsockopen('localhost', 3000, $errno, $errstr, 1);
+        if ($connection) {
+            $is_dev = true;
+            fclose($connection);
+        }
+    }
+    
+    if ($is_dev) {
+        // Development: Load from Vite dev server
+        // CSS and JS are separate entry points
         wp_enqueue_style(
             'vilor-style',
-            $css_file,
+            $vite_dev_server . '/scss/main.scss',
             array(),
-            filemtime($css_path)
+            time()
         );
-    }
-
-    // Enqueue main JavaScript
-    $js_file = VILOR_ASSETS_URI . '/dist/main.js';
-    $js_path = VILOR_ASSETS_DIR . '/dist/main.js';
-    
-    if (file_exists($js_path)) {
+        
         wp_enqueue_script(
             'vilor-script',
-            $js_file,
+            $vite_dev_server . '/js/main.js',
             array(),
-            filemtime($js_path),
+            time(),
             true
         );
+    } else {
+        // Production: Load from built files
+        $css_file = VILOR_ASSETS_URI . '/dist/main.css';
+        $css_path = VILOR_ASSETS_DIR . '/dist/main.css';
+        
+        if (file_exists($css_path)) {
+            wp_enqueue_style(
+                'vilor-style',
+                $css_file,
+                array(),
+                filemtime($css_path)
+            );
+        }
+
+        $js_file = VILOR_ASSETS_URI . '/dist/main.js';
+        $js_path = VILOR_ASSETS_DIR . '/dist/main.js';
+        
+        if (file_exists($js_path)) {
+            wp_enqueue_script(
+                'vilor-script',
+                $js_file,
+                array(),
+                filemtime($js_path),
+                true
+            );
+        }
     }
 
     // Localize script for AJAX if needed
