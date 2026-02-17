@@ -47,29 +47,29 @@ function vilor_enqueue_assets() {
         }, 10, 2);
     } else {
         // Production: Load from built files
-        $css_file = VILOR_ASSETS_URI . '/dist/main.css';
-        $css_path = VILOR_ASSETS_DIR . '/dist/main.css';
-        
-        if (file_exists($css_path)) {
-            wp_enqueue_style(
-                'vilor-style',
-                $css_file,
-                array(),
-                filemtime($css_path)
-            );
-        }
+    $css_file = VILOR_ASSETS_URI . '/dist/main.css';
+    $css_path = VILOR_ASSETS_DIR . '/dist/main.css';
+    
+    if (file_exists($css_path)) {
+        wp_enqueue_style(
+            'vilor-style',
+            $css_file,
+            array(),
+            filemtime($css_path)
+        );
+    }
 
-        $js_file = VILOR_ASSETS_URI . '/dist/main.js';
-        $js_path = VILOR_ASSETS_DIR . '/dist/main.js';
-        
-        if (file_exists($js_path)) {
-            wp_enqueue_script(
-                'vilor-script',
-                $js_file,
-                array(),
-                filemtime($js_path),
-                true
-            );
+    $js_file = VILOR_ASSETS_URI . '/dist/main.js';
+    $js_path = VILOR_ASSETS_DIR . '/dist/main.js';
+    
+    if (file_exists($js_path)) {
+        wp_enqueue_script(
+            'vilor-script',
+            $js_file,
+            array(),
+            filemtime($js_path),
+            true
+        );
         }
     }
 
