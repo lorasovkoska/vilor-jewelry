@@ -10,13 +10,11 @@
     --font-weight-medium: 500;
     --font-weight-bold: 700;
     
-    // Colors (customize these)
-    --color-black: #000000;
-    --color-white: #FFFFFF;
-    --color-gray-100: #F5F5F5;
-    --color-gray-200: #E5E5E5;
-    --color-gray-500: #A9A9A9;
-    --color-gray-900: #1A1A1A;
+    // Brand Colors
+    --color-accent: #6E0E11; // Primary Red - CTAs, highlights
+    --color-dark: #101010; // Primary Black - text, dark elements
+    --color-light: #E8E9EC; // Primary Grey - backgrounds, subtle elements
+    --color-surface: #F5F5F5; // Secondary Light - cards, surfaces, lighter backgrounds
     
     // Spacing
     --spacing-xs: 0.25rem;
