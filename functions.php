@@ -21,4 +21,5 @@ define('VILOR_ASSETS_URI', VILOR_THEME_URI . '/assets');
 require_once VILOR_THEME_DIR . '/inc/setup.php';
 require_once VILOR_THEME_DIR . '/inc/enqueue.php';
 require_once VILOR_THEME_DIR . '/inc/woocommerce.php';
+require_once VILOR_THEME_DIR . '/inc/blocks.php';
 
