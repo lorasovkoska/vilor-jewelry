@@ -1,10 +1,15 @@
 import { defineConfig } from 'vite';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import liveReload from 'vite-plugin-live-reload';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const themeRoot = __dirname;
 
 export default defineConfig({
+    plugins: [
+        liveReload(['**/*.php'], { root: themeRoot, alwaysReload: true }),
+    ],
     root: path.resolve(__dirname, 'assets/src'),
     base: './',
     build: {
