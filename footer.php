@@ -12,7 +12,7 @@ if (!defined('ABSPATH')) {
 ?>
 
     <footer id="colophon" class="site-footer">
-        <div class="site-info">
+        <div class="site-info text-center">
             <p>&copy; <?php echo date('Y'); ?> <?php bloginfo('name'); ?>. <?php esc_html_e('All rights reserved.', 'vilor'); ?></p>
         </div>
     </footer>
