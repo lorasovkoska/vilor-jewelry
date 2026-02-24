@@ -1,0 +1,160 @@
+/**
+ * Navbar / Header component styles
+ *
+ * @package Vilor
+ */
+
+.navbar {
+    background: #FFF;
+    box-shadow: 0 4px 4px 0 rgba(169, 169, 169, 0.20);
+    font-family: var(--font-primary);
+    font-weight: var(--font-weight-regular);
+    font-size: 22px;
+}
+
+.navbar-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 0;
+    margin: 0 30px;
+}
+
+// Logo
+.navbar-brand {
+    flex-shrink: 0;
+}
+
+.logo-link {
+    display: inline-block;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+
+    &:hover {
+        opacity: 0.8;
+    }
+}
+
+.logo-image {
+    height: auto;
+    max-height: 40px;
+    width: auto;
+    display: block;
+}
+
+.logo-text {
+    font-size: 24px;
+    font-weight: var(--font-weight-bold);
+    color: #000;
+}
+
+// Menu
+.navbar-menu {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.navbar-menu-list {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    li {
+        margin: 0;
+    }
+
+    a {
+        color: #000;
+        text-decoration: none;
+        position: relative;
+
+        &::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: currentColor;
+            transition: width 0.3s ease;
+        }
+
+        &:hover::after {
+            width: 100%;
+        }
+    }
+}
+
+// Icons
+.navbar-icons {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-shrink: 0;
+}
+
+.navbar-icon {
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #000;
+    text-decoration: none;
+    transition: color 0.2s ease;
+    position: relative;
+
+    &:hover {
+        color: rgba(0, 0, 0, 0.7);
+    }
+
+    svg {
+        width: 26px;
+        height: 26px;
+    }
+}
+
+.navbar-cart {
+    .cart-count {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        background: #000;
+        color: #fff;
+        font-size: 11px;
+        font-weight: var(--font-weight-bold);
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        line-height: 1;
+    }
+}
+
+// Mobile Toggle
+.navbar-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 32px;
+    height: 32px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    gap: 4px;
+}
+
+.navbar-toggle-icon {
+    width: 24px;
+    height: 2px;
+    background: #000;
+    display: block;
+}

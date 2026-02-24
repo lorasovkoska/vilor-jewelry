@@ -1,0 +1,26 @@
+/**
+ * Base styles – reset, layout, global elements
+ *
+ * @package Vilor
+ */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-primary);
+}
+
+#page {
+    overflow: visible;
+}
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    overflow: visible;
+}

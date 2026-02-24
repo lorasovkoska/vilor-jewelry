@@ -1,0 +1,45 @@
+/**
+ * WordPress / Gutenberg block alignment and overrides
+ *
+ * @package Vilor
+ */
+
+.alignleft {
+    float: left;
+    margin-right: 1.5em;
+}
+
+.alignright {
+    float: right;
+    margin-left: 1.5em;
+}
+
+.aligncenter {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.alignwide {
+    width: 100%;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.alignfull {
+    width: 100vw;
+    max-width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+}
+
+.wp-block-group {
+    margin-bottom: 1.5em;
+}
+
+.wp-block-columns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5em;
+}
